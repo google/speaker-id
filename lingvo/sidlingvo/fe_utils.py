@@ -9,6 +9,10 @@ import tensorflow.compat.v2 as tf
 import colortimelog
 
 
+_MIN_SAMPLE_RATE = 8000
+_MAX_SAMPLE_RATE = 192000
+
+
 def read_mean_stddev_csv(csv_file: str) -> tuple[np.ndarray, np.ndarray]:
   """Reads mean and stddev from a CSV file."""
   with open(csv_file) as f:
@@ -20,6 +24,12 @@ def read_mean_stddev_csv(csv_file: str) -> tuple[np.ndarray, np.ndarray]:
 def get_int_samples(file_name: str) -> np.ndarray:
   with open(file_name, "rb") as f:
     sample_rate, int_samples = wavfile.read(f)
+
+  if not (_MIN_SAMPLE_RATE <= sample_rate <= _MAX_SAMPLE_RATE):
+    raise ValueError(
+        f"Unsupported WAV sample_rate {sample_rate} "
+        f"(expected {_MIN_SAMPLE_RATE}-{_MAX_SAMPLE_RATE} Hz)."
+    )
 
   if sample_rate != 16000:
     samples = int_samples / 32768.0
