@@ -7,8 +7,10 @@
 [![codecov](https://codecov.io/gh/google/speaker-id/branch/master/graph/badge.svg)](https://codecov.io/gh/google/speaker-id)
 [![arxiv](https://img.shields.io/badge/arXiv-preprint-blue.svg)](https://arxiv.org/abs/2401.03506)
 [![Daily Papers](https://img.shields.io/badge/Daily-Papers-blue.svg)](https://huggingface.co/papers/2401.03506)
-[![HuggingFace](https://img.shields.io/badge/Hugging-Face-blue.svg)](https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v1)
-[![HuggingFace Space](https://img.shields.io/badge/Online-Demo-blue.svg)](https://huggingface.co/spaces/diarizers-community/DiarizationLM-GGUF)
+[![HuggingFace](https://img.shields.io/badge/Hugging-Face-blue.svg)](https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v2)
+[![HuggingFace 12B](https://img.shields.io/badge/Gemma_4_12B-v1-green.svg)](https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-12B-v1)
+[![HuggingFace Space](https://img.shields.io/badge/Text-Demo-blue.svg)](https://huggingface.co/spaces/diarizers-community/DiarizationLM-GGUF)
+[![Audio Demo](https://img.shields.io/badge/Audio-Demo-blue.svg)](https://huggingface.co/spaces/diarizers-community/diarizers)
 
 
 ## Table of contents
@@ -31,10 +33,15 @@
 Here we open source some functions and tools used in the [DiarizationLM paper](https://arxiv.org/abs/2401.03506).
 
 We also have open source models on Hugging Face:
-* **Gemma 4 E4B (4B, multi-domain, best overall):** https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v1
+* **Gemma 4 12B (12B, multilingual & multi-domain, best quality):** https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-12B-v1
+* **Gemma 4 E4B v2 (4B, multilingual & multi-domain, fast CPU/GGUF):** https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v2
 * **Llama 3 8B (Fisher):** https://huggingface.co/google/DiarizationLM-8b-Fisher-v2
 
-Play with our demo: https://huggingface.co/spaces/diarizers-community/DiarizationLM-GGUF
+For an end-to-end Apache-2.0 ASR + Forced Alignment + Speaker Diarization + DiarizationLM pipeline (`pip install diarizers`), see **[`diarizers-community/diarizers`](https://github.com/diarizers-community/diarizers)**.
+
+Play with our interactive demos:
+* **End-to-End Audio Demo:** https://huggingface.co/spaces/diarizers-community/diarizers
+* **Text Post-Processing Demo (GGUF CPU):** https://huggingface.co/spaces/diarizers-community/DiarizationLM-GGUF
 
 <img src="resources/DiarizationLM_Bard_demo.gif" alt="demo" width="512"/>
 
